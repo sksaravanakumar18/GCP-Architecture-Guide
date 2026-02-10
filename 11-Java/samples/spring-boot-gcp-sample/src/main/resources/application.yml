@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: spring-boot-gcp-sample
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gcp_sample
+    username: postgres
+    password: postgres
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  profiles:
+    active: dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info,threaddump
+  endpoint:
+    health:
+      show-details: when_authenticated
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.example.gcp: DEBUG
